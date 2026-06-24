@@ -38,7 +38,7 @@ func main() {
     }
 
     emailSender := &services.MockEmailSender{}
-    s := api.NewServer(db, emailSender)
+    s := api.NewServer(cfg, db, emailSender)
 
     addr := fmt.Sprintf(":%s", cfg.Port)
     log.Printf("starting server on %s", addr)
