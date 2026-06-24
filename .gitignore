@@ -1,0 +1,33 @@
+# Local environment
+.env
+.env.local
+.env.*.local
+
+# Go build output
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+eep-server
+/build/
+
+# Dependency directories
+vendor/
+
+# Test outputs
+coverage.out
+*.test
+
+# Docker / local database data
+pgdata/
+docker-compose.override.yml
+
+# IDE/editor config
+.vscode/
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db

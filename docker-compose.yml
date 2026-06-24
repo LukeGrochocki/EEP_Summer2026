@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: eep-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: eep
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eep-server
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://postgres:password@postgres:5432/eep?sslmode=disable
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      POSTGRES_USER: postgres
+      PORT: "8080"
+      APP_HOST: http://localhost:8080
+    ports:
+      - "8080:8080"
+    command: ["/app/scripts/startup.sh"]
